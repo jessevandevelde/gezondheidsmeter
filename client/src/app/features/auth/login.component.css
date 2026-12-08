@@ -1,0 +1,53 @@
+.login {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-height: 75vh;
+  align-items: center;
+  gap: 48px;
+  padding: clamp(24px, 7vw, 96px);
+  background: radial-gradient(ellipse at 18% 35%, #173e43, #0c1119 65%);
+  border-radius: 28px;
+}
+
+.intro {
+  color: #fff;
+}
+
+.intro h1 {
+  font-size: clamp(40px, 7vw, 88px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin: 20px 0;
+}
+
+.intro p {
+  color: #c4d8db;
+}
+
+.panel {
+  display: grid;
+  gap: 12px;
+  background: #fff;
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.panel input {
+  min-width: 0;
+  border: 1px solid #d5d8de;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+}
+
+@media (width <= 720px) {
+  .login {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
