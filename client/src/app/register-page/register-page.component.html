@@ -1,9 +1,13 @@
-<section class="page-shell">
-  <h1 class="page-title">Maak je account</h1>
+<section class="page-shell personal-page">
+  <p class="section-label">TEAMUITNODIGING</p>
+
+  <h1 class="page-title">Welkom bij jouw gezondheidsdagboek.</h1>
 
   <div class="card">
     @if (validInvitation) {
-      <p>Welkom! Vul je gegevens in om te beginnen.</p>
+      <h2 class="panel-title">Maak je account</h2>
+
+      <p class="muted">Vul je gegevens in om te beginnen.</p>
 
       <form class="field-form" (submit)="register($event, form)" #form>
         <label for="first-name">Voornaam</label>
