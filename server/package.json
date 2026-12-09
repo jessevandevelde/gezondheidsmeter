@@ -6,7 +6,7 @@
     "start": "dotenv -e ../.env -- nodemon src/server.ts",
     "start:prod": "node dist/server.js",
     "build": "tsc",
-    "test": "npm run build && node --test test/auth.test.cjs",
+    "test": "npm run build && node --test test/auth.test.cjs test/score.test.cjs test/checkin.test.cjs",
     "check:db": "dotenv -e ../.env -- ts-node src/check-db.ts",
     "eslint": "eslint",
     "lint:fix": "eslint --fix"
