@@ -1,16 +1,32 @@
 <header>
-  <a class="brand" routerLink="/">Gezondheidsmeter</a>
+  <div class="navigation">
+    <a class="brand" routerLink="/">Gezondheidsmeter</a>
 
-  <nav aria-label="Hoofdnavigatie">
-    @if (session.signedIn()) {
-      <a routerLink="/vandaag" routerLinkActive="active">Vandaag</a>
+    <nav aria-label="Hoofdnavigatie">
+      <a routerLink="/vandaag" routerLinkActive="active">
+        <span aria-hidden="true" class="nav-icon">⌂</span>
+        Vandaag
+      </a>
 
-      <a routerLink="/dagboek" routerLinkActive="active">Dagboek</a>
+      <a routerLink="/dagboek" routerLinkActive="active">
+        <span aria-hidden="true" class="nav-icon">▤</span>
+        Dagboek
+      </a>
 
-      <a routerLink="/profiel" routerLinkActive="active">Profiel</a>
-    }
-    @else {
-      <a class="action" routerLink="/inloggen">Inloggen</a>
-    }
-  </nav>
+      <a routerLink="/artikelen" routerLinkActive="active">
+        <span aria-hidden="true" class="nav-icon">▧</span>
+        Artikelen
+      </a>
+
+      @if (session.signedIn()) {
+        <a routerLink="/profiel" routerLinkActive="active">
+          <span aria-hidden="true" class="nav-icon">♙</span>
+          Profiel
+        </a>
+      }
+      @else {
+        <a class="action" routerLink="/inloggen">Inloggen</a>
+      }
+    </nav>
+  </div>
 </header>
