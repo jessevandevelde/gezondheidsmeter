@@ -6,9 +6,12 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+type RpcName = 'gm_login' | 'gm_register' | 'gm_session'
+  | 'gm_checkin_questions' | 'gm_checkin_submit' | 'gm_checkin_result';
+
 export async function rpc(
-  name: 'gm_login' | 'gm_register' | 'gm_session',
-  parameters: Record<string, string>,
+  name: RpcName,
+  parameters: Record<string, unknown>,
 ): Promise<Record<string, unknown>> {
   const url = process.env['SUPABASE_URL'];
   const key = process.env['SUPABASE_SECRET_KEY'];
