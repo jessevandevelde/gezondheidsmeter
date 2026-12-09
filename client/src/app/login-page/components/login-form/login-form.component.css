@@ -6,8 +6,20 @@ form {
   display: grid;
   gap: 12px;
   background: var(--surface-color);
-  border-radius: 24px;
-  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.form-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 17px;
+  flex: 1;
 }
 
 h2,
@@ -15,26 +27,83 @@ p {
   margin: 0;
 }
 
-input {
-  min-width: 0;
-  border: 1px solid #d5d8de;
+.account-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   border-radius: 12px;
-  padding: 14px;
-  font: inherit;
+  background: #e8f1ff;
+  color: #0668cf;
+  font-size: 22px;
 }
 
-button {
-  background: #075ac8;
-  color: #fff;
-  border: 0;
-  border-radius: 24px;
-  padding: 14px 24px;
-  font: inherit;
+.secure {
+  font-size: 10px;
   font-weight: 600;
+  color: #555;
+  background: #f0f0f3;
+  padding: 5px 9px;
+  border-radius: 12px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+input {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #e6e6eb;
+  border-radius: 11px;
+  padding: 14px;
+  font: inherit;
+  font-size: 14px;
+  background: #fafafc;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 75px;
+}
+
+.toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  padding: 8px;
+  background: transparent;
+  color: #0668cf;
+  font: inherit;
+  font-size: 12px;
   cursor: pointer;
 }
 
-button:disabled {
+.submit-button {
+  background: #0672db;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.submit-button:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+p {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
 }

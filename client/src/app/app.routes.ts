@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import type { Routes, UrlTree } from '@angular/router';
 import { map } from 'rxjs';
 import type { Observable } from 'rxjs';
+import { FeaturePageComponent } from './feature-page/feature-page.component';
 import { HistoryPageComponent } from './history-page/history-page.component';
 import { LoginPageComponent } from './login-page/login-page.component';
 import { LoginPageService } from './login-page/login-page.service';
@@ -18,10 +19,12 @@ const requireSession = (): Observable<boolean | UrlTree> => {
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'inloggen' },
+  { path: '', pathMatch: 'full', redirectTo: 'vandaag' },
   { path: 'inloggen', component: LoginPageComponent },
   { path: 'registreren', component: RegisterPageComponent },
-  { path: 'vandaag', component: TodayPageComponent, canActivate: [requireSession] },
+  { path: 'vandaag', component: TodayPageComponent },
+  { path: 'check-in', component: FeaturePageComponent, canActivate: [requireSession] },
+  { path: 'artikelen', component: FeaturePageComponent },
   { path: 'dagboek', component: HistoryPageComponent, canActivate: [requireSession] },
   { path: 'profiel', component: ProfilePageComponent, canActivate: [requireSession] },
   { path: '**', redirectTo: 'inloggen' },

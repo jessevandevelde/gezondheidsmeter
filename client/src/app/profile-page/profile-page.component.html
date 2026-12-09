@@ -1,37 +1,64 @@
-<section class="page-shell">
-  <h1 class="page-title">Jouw profiel</h1>
+<section class="page-shell personal-page">
+  <h1 class="page-title">Profiel</h1>
+
+  <article class="card profile-summary">
+    <span aria-hidden="true" class="profile-avatar">♙</span>
+
+    <div>
+      <p class="section-label">PERSOONLIJK ACCOUNT</p>
+
+      @if (profile(); as user) {
+        <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+
+        <p class="muted">{{ user.email }}</p>
+      }
+      @else {
+        <p>Profiel wordt geladen.</p>
+      }
+    </div>
+  </article>
 
   <article class="card">
-    @if (profile(); as user) {
-      <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+    <h2 class="panel-title">Lichaamsmaten</h2>
 
-      <p>{{ user.email }}</p>
-    }
-    @else {
-      <p>Profiel wordt geladen.</p>
-    }
+    <div class="detail-grid">
+      @for (metric of [{ name: 'Leeftijd', value: '18 jaar' }, { name: 'Lengte', value: '178 cm' }, { name: 'Gewicht', value: '74 kg' }]; track metric.name) {
+        <div>
+          <span class="muted">{{ metric.name }}</span>
 
-    @if (session.isDemo()) {
-      <h3>Lichaamsgegevens</h3>
+          <strong>{{ session.isDemo() ? metric.value : '—' }}</strong>
+        </div>
+      }
+    </div>
 
-      <p>Leeftijd 18 jaar · Lengte 178 cm · Gewicht 74 kg</p>
-
-      <p class="muted">Voorbeeldgegevens. Deze worden niet opgeslagen.</p>
-    }
-    @else {
-      <h3>Lichaamsgegevens</h3>
-
-      <p class="muted">Leeftijd, lengte en gewicht kunnen later worden toegevoegd.</p>
-    }
-
-    <h3>Privacy en sessie</h3>
-
-    <p>Je persoonlijke gegevens zijn alleen voor jou.</p>
-
-    <button class="action" type="button" (click)="logout()">Uitloggen</button>
-
-    @if (error()) {
-      <p role="alert">{{ error() }}</p>
-    }
+    <p class="notice">{{ session.isDemo() ? 'Voorbeeldgegevens. Deze worden niet opgeslagen.' : 'Je kunt je lichaamsgegevens toevoegen zodra deze functie beschikbaar is.' }}</p>
   </article>
+
+  <article class="card">
+    <h2 class="panel-title">Apparaten &amp; sessies</h2>
+
+    <div class="detail-row">
+      <div>
+        <strong>Dit apparaat</strong>
+
+        <p class="muted">Huidige sessie</p>
+      </div>
+
+      <span class="status-pill">Actief</span>
+    </div>
+
+    <button class="action secondary-action" type="button" (click)="logout()">Uitloggen op dit apparaat</button>
+  </article>
+
+  <article class="card">
+    <h2 class="panel-title">Privacy (AVG)</h2>
+
+    <p class="muted">Je persoonlijke gegevens horen bij jouw account.</p>
+
+    <p class="muted">Privacy-instellingen en gegevensexport zijn nog in ontwikkeling.</p>
+  </article>
+
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
 </section>

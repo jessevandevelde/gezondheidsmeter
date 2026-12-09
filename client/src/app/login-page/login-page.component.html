@@ -1,10 +1,18 @@
 <section class="login">
-  <div class="health-hero intro">
-    <p>Jouw gezondheidsdagboek</p>
+  <div class="intro">
+    <div aria-hidden="true" class="health-mark">✚</div>
 
-    <h1>Hoe gaat het vandaag?</h1>
+    <p class="brand-label">GEZONDHEIDSMETER</p>
 
-    <p>Zes korte vragen over je dag. Bekijk daarna wat er verandert.</p>
+    <h1>Een klein moment voor een gezondere dag.</h1>
+
+    <p class="muted">Krijg inzicht in je leefstijl tijdens je werk- en studiedag. Geen medische diagnose, wel praktische steun.</p>
+  </div>
+
+  <div aria-label="Toegang" class="login-tabs">
+    <span>Inloggen</span>
+
+    <a routerLink="/registreren">Teamuitnodiging</a>
   </div>
 
   <gm-login-form
@@ -12,6 +20,28 @@
     [busy]="busy()"
     [error]="error()"
   />
+
+  <div class="info-panel">
+    <span aria-hidden="true" class="info-icon">◷</span>
+
+    <div>
+      <small>DAGELIJKSE CHECK-IN</small>
+
+      <strong>3 minuten per dag</strong>
+
+      <p class="muted">Sta even stil bij je dag.</p>
+    </div>
+  </div>
+
+  <div class="privacy-panel card">
+    <span aria-hidden="true" class="info-icon">✓</span>
+
+    <div>
+      <strong>Privacygericht</strong>
+
+      <p class="muted">Je persoonlijke antwoorden horen bij jouw account. Deel je inloggegevens niet.</p>
+    </div>
+  </div>
 
   @if (demoAvailable) {
     <div class="card">

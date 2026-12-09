@@ -1,44 +1,44 @@
-<section class="health-hero">
-  <p>Jouw gezondheidsdagboek</p>
+<section class="health-hero" [class.signed-in-hero]="session.signedIn()">
+  <div class="hero-inner">
+    <p class="eyebrow">Jouw gezondheidsdagboek</p>
 
-  <h1>Hoe gaat<br />het vandaag?</h1>
+    <h1>Hoe gaat<br />het vandaag?</h1>
 
-  <p>Zes korte vragen over je dag. Bekijk daarna wat er verandert.</p>
+    <p>Zes korte vragen over je dag.<br />Bekijk daarna wat er verandert.</p>
 
-  <a class="action" routerLink="/dagboek">Bekijk je dagboek</a>
+    <a class="action" routerLink="/check-in">Start je check-in</a>
+  </div>
 </section>
 
-<section class="today">
+<section class="today" [class.signed-in-today]="session.signedIn()">
   <div class="heading">
     <h2>Vandaag</h2>
 
     <span class="muted">{{ date }}</span>
   </div>
 
-  @if (session.isDemo()) {
-    <p class="demo-label">Demomodus · Voorbeeldgegevens</p>
-  }
-
   <div class="overview">
     <article class="card week">
       <div>
-        <p>Jouw week</p>
+        <p class="eyebrow">Jouw week</p>
 
         <h3>Beweging</h3>
 
-        @if (session.isDemo()) {
+        @if (session.isDemo() || !session.signedIn()) {
           <strong class="score">78 <small>punten</small></strong>
 
           <p class="muted">Vorige week 70 punten</p>
 
           <p class="positive">+8 punten deze week</p>
+
+          <p class="period">Voorbeeldweek · 7 dagen</p>
         }
         @else {
           <p class="muted">Je hebt nog geen weekresultaten.</p>
         }
       </div>
 
-      @if (session.isDemo()) {
+      @if (session.isDemo() || !session.signedIn()) {
         <div aria-label="Voorbeeld weekgrafiek" class="chart" role="img">
           @for (day of days; track $index) {
             <div class="bar-item">
@@ -52,25 +52,67 @@
     </article>
 
     <article class="card check-in">
-      <p>Dagelijkse check-in</p>
+      <p class="eyebrow">Dagelijkse check-in</p>
 
-      <h3>Even bij jezelf inchecken.</h3>
+      <h3>Even bij jezelf<br />inchecken.</h3>
 
-      <p class="muted">Werk, beweging, eten, alcohol, middelen en slaap.</p>
+      <p class="muted">Werk, beweging, eten, alcohol,<br />middelen en slaap.</p>
 
-      <p>De vragenlijst is in ontwikkeling.</p>
-
-      <a class="action" routerLink="/dagboek">Bekijk je dagboek</a>
+      <a class="action" routerLink="/check-in">Begin met vraag 1</a>
     </article>
   </div>
 
-  <article class="card">
-    <h3>Jouw thema’s</h3>
+  <article class="card steps">
+    <h3>Van uitnodiging naar je eerste check-in</h3>
 
-    <div class="themes">
-      @for (theme of themes; track theme) {
-        <div>{{ theme }}</div>
-      }
-    </div>
+    <ol>
+      <li><span>1</span> Open de mail</li>
+
+      <li><span>2</span> Maak je account</li>
+
+      <li><span>3</span> Vul je profiel in</li>
+
+      <li><span>4</span> Start je check-in</li>
+    </ol>
   </article>
+</section>
+
+<section class="mobile-dashboard" [class.mobile-active]="session.signedIn()">
+  <p class="muted">{{ date }}</p>
+
+  <h1>Vandaag</h1>
+
+  <article class="card mobile-check-in">
+    <p class="section-label">DAGELIJKSE CHECK-IN</p>
+
+    <h2>Hoe gaat het met je?</h2>
+
+    <p>Neem even de tijd voor jezelf en kijk terug op je dag.</p>
+
+    <a class="action" routerLink="/check-in">Start je dagelijkse check-in</a>
+  </article>
+
+  <div class="mobile-heading">
+    <h2>Jouw zes thema’s</h2>
+
+    <a routerLink="/dagboek">Bekijk historie</a>
+  </div>
+
+  <p class="muted">{{ session.isDemo() ? 'Voorbeeldresultaten' : 'Jouw resultaten' }}</p>
+
+  @for (theme of themes; track theme.name) {
+    <article class="card mobile-theme">
+      <div>
+        <strong>{{ theme.name }}</strong>
+
+        <p class="muted">{{ session.isDemo() ? 'Voorbeeldscore' : 'Nog geen gegevens' }}</p>
+      </div>
+
+      @if (session.isDemo()) {
+        <strong class="theme-score">{{ theme.score }}</strong>
+
+        <progress aria-label="Voorbeeldscore" class="theme-track" max="100" [value]="theme.score"></progress>
+      }
+    </article>
+  }
 </section>

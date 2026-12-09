@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LoginFormComponent } from './components/login-form/login-form.component';
 import type { LoginCredentials } from './login-page.interfaces';
 import { LoginPageService } from './login-page.service';
 
 @Component({
   selector: 'gm-login-page',
-  imports: [LoginFormComponent],
+  imports: [LoginFormComponent, RouterLink],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
