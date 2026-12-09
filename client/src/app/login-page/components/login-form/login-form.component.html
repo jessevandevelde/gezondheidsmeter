@@ -1,0 +1,21 @@
+<form (submit)="submit($event, email.value, password.value)">
+  <h2>Welkom terug</h2>
+
+  <p>Log in met je e-mailadres en wachtwoord.</p>
+
+  <label for="email">E-mailadres</label>
+
+  <input autocomplete="email" id="email" required type="email" #email />
+
+  <label for="password">Wachtwoord</label>
+
+  <input autocomplete="current-password" id="password" required type="password" #password />
+
+  <button type="submit" [disabled]="busy()">Inloggen</button>
+
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+
+  <p>Nieuw? Open de uitnodigingslink van je teambeheerder.</p>
+</form>

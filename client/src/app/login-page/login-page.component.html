@@ -1,0 +1,15 @@
+<section class="login">
+  <div class="intro">
+    <p>Jouw gezondheidsdagboek</p>
+
+    <h1>Hoe gaat het vandaag?</h1>
+
+    <p>Even stilstaan bij jezelf. Elke dag een beetje gezonder.</p>
+  </div>
+
+  <gm-login-form
+    (credentialsSubmitted)="login($event)"
+    [busy]="busy()"
+    [error]="error()"
+  />
+</section>

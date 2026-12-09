@@ -1,0 +1,6 @@
+header {
+  max-width: var(--content-width);
+  margin: auto;
+  padding: 20px 24px;
+  font-weight: 700;
+}

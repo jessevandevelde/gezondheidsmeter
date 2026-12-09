@@ -24,27 +24,6 @@
   color: #c4d8db;
 }
 
-.panel {
-  display: grid;
-  gap: 12px;
-  background: #fff;
-  border-radius: 24px;
-  padding: clamp(24px, 4vw, 48px);
-}
-
-.panel h2,
-.panel p {
-  margin: 0;
-}
-
-.panel input {
-  min-width: 0;
-  border: 1px solid #d5d8de;
-  border-radius: 12px;
-  padding: 14px;
-  font: inherit;
-}
-
 @media (width <= 720px) {
   .login {
     grid-template-columns: 1fr;

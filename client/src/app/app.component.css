@@ -1,0 +1,5 @@
+main {
+  max-width: var(--content-width);
+  margin: auto;
+  padding: 0 16px 24px;
+}
