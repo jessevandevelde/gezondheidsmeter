@@ -1,21 +1,33 @@
 <form (submit)="submit($event, email.value, password.value)">
-  <h2>Welkom terug</h2>
+  <div class="form-heading">
+    <span aria-hidden="true" class="account-icon">♙</span>
 
-  <p>Log in met je e-mailadres en wachtwoord.</p>
+    <h2>Persoonlijk account</h2>
+
+    <span class="secure">Beveiligd</span>
+  </div>
 
   <label for="email">E-mailadres</label>
 
-  <input autocomplete="email" id="email" required type="email" #email />
+  <input autocomplete="email" id="email" placeholder="naam&#64;organisatie.nl" required type="email" #email />
 
   <label for="password">Wachtwoord</label>
 
-  <input autocomplete="current-password" id="password" required type="password" #password />
+  <div class="password-field">
+    <input autocomplete="current-password" id="password" placeholder="••••••••" required type="password" #password />
 
-  <button type="submit" [disabled]="busy()">Inloggen</button>
+    <button class="toggle" type="button" (click)="password.type = password.type === 'password' ? 'text' : 'password'">
+      {{ password.type === 'password' ? 'Toon' : 'Verberg' }}
+    </button>
+  </div>
+
+  <button class="submit-button" type="submit" [disabled]="busy()">
+    {{ busy() ? 'Even geduld…' : 'Inloggen bij je team →' }}
+  </button>
 
   @if (error()) {
     <p role="alert">{{ error() }}</p>
   }
 
-  <p>Nieuw? Open de uitnodigingslink van je teambeheerder.</p>
+  <p class="muted">Nieuw? Open de uitnodigingslink van je teambeheerder.</p>
 </form>
