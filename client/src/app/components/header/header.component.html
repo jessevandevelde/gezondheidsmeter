@@ -1,1 +1,16 @@
-<header>Gezondheidsmeter</header>
+<header>
+  <a class="brand" routerLink="/">Gezondheidsmeter</a>
+
+  <nav aria-label="Hoofdnavigatie">
+    @if (session.signedIn()) {
+      <a routerLink="/vandaag" routerLinkActive="active">Vandaag</a>
+
+      <a routerLink="/dagboek" routerLinkActive="active">Dagboek</a>
+
+      <a routerLink="/profiel" routerLinkActive="active">Profiel</a>
+    }
+    @else {
+      <a class="action" routerLink="/inloggen">Inloggen</a>
+    }
+  </nav>
+</header>
