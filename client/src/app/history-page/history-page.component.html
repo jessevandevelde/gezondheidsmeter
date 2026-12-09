@@ -1,0 +1,32 @@
+<section class="page-shell">
+  <h1 class="page-title">Jouw dagboek</h1>
+
+  @if (session.isDemo()) {
+    <p class="muted">Voorbeeldgeschiedenis · Kies een dag.</p>
+
+    @for (day of days; track day.date) {
+      <article class="card">
+        <h2>{{ day.date }}</h2>
+
+        <p>{{ day.score }} punten</p>
+
+        <button class="action" type="button" (click)="selected.set(day)">Bekijk dag</button>
+      </article>
+    }
+
+    @if (selected(); as day) {
+      <article aria-live="polite" class="card">
+        <h2>{{ day.date }}</h2>
+
+        <p>{{ day.detail }}</p>
+      </article>
+    }
+  }
+  @else {
+    <article class="card">
+      <h2>Nog geen ingevulde dagen</h2>
+
+      <p>Je dagboek verschijnt hier zodra je een check-in hebt afgerond.</p>
+    </article>
+  }
+</section>
