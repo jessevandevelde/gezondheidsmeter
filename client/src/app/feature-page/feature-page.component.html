@@ -1,0 +1,34 @@
+<section class="page-shell">
+  <a routerLink="/vandaag">← Vandaag</a>
+
+  @if (isCheckIn) {
+    <h1 class="page-title">Dagelijkse check-in</h1>
+
+    <article class="card feature-panel">
+      <p class="muted">Jouw gezondheidsdagboek</p>
+
+      <h2>Even bij jezelf inchecken.</h2>
+
+      <p>Zes onderwerpen, één moment voor jezelf.</p>
+
+      <div class="topic-grid">
+        @for (topic of ['Werk & studie', 'Sport & beweging', 'Voeding', 'Alcohol', 'Roken & drugs', 'Slaap']; track topic) {
+          <span>{{ topic }}</span>
+        }
+      </div>
+
+      <p class="muted">De echte vragenlijst en resultaten worden nog ontwikkeld.</p>
+    </article>
+  }
+  @else {
+    <h1 class="page-title">Artikelen</h1>
+
+    <article class="card feature-panel">
+      <p class="muted">Kennisbank</p>
+
+      <h2>Meer inzicht in je leefstijl.</h2>
+
+      <p>Hier verschijnen straks artikelen van je team.</p>
+    </article>
+  }
+</section>
