@@ -17,6 +17,14 @@ export class LoginPageComponent {
   private readonly loginPageService = inject(LoginPageService);
   private readonly router = inject(Router);
 
+  protected get demoAvailable(): boolean {
+    return this.loginPageService.demoAvailable;
+  }
+
+  protected demo(): void {
+    this.login({ email: 'demo@example.com', password: 'DemoTest2026!' });
+  }
+
   protected login(credentials: LoginCredentials): void {
     this.busy.set(true);
     this.error.set('');
