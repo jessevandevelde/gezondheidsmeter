@@ -12,8 +12,7 @@ const yesNo = {
   options: [{ id: 11, score: 100 }, { id: 12, score: 0 }],
 };
 const smiley = {
-  id: 2, pillarId: 10, type: 'smiley', minValue: null, maxValue: null, ranges: [],
-  options: [1, 2, 3, 4, 5].map(step => ({ id: 20 + step, score: (step - 1) * 25 })),
+  id: 2, pillarId: 10, type: 'smiley', minValue: null, maxValue: null, ranges: [], options: [],
 };
 const multiple = {
   id: 3, pillarId: 20, type: 'meerkeuze', minValue: null, maxValue: null, ranges: [],
@@ -59,9 +58,27 @@ test('number ranges include the lower bound, and the upper bound only for the la
   assert.equal(numberScore(5, [{ minValue: 6, maxValue: 8, score: 90 }]), 0);
 });
 
-test('single choice and smiley use the score of the chosen option', () => {
+test('real database ranges: the last range ends at maximum + 1, so the maximum still counts', () => {
+  const minutes = [[0, 10, 0], [10, 20, 30], [20, 30, 55], [30, 45, 75], [45, 60, 90], [60, 601, 100]]
+    .map(([minValue, maxValue, score]) => ({ minValue, maxValue, score }));
+
+  assert.equal(numberScore(9, minutes), 0);
+  assert.equal(numberScore(30, minutes), 75);
+  assert.equal(numberScore(600, minutes), 100);
+  // Real food question: all healthy options together give exactly 100, snacks take 20 off.
+  assert.equal(multipleChoiceScore([30, 20, 20, 10, 20]), 100);
+  assert.equal(multipleChoiceScore([30, 20, 20, 10, 20, -20]), 80);
+});
+
+test('single choice uses the score of the chosen option', () => {
   assert.equal(scoreAnswer(yesNo, { questionId: 1, optionIds: [11] }).score, 100);
-  assert.equal(scoreAnswer(smiley, { questionId: 2, optionIds: [24] }).score, 75);
+  assert.equal(scoreAnswer(yesNo, { questionId: 1, optionIds: [12] }).score, 0);
+});
+
+test('smiley 1 to 5 gives 0, 25, 50, 75 or 100 and keeps the chosen value', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(value => scoreAnswer(smiley, { questionId: 2, value }).score),
+    [0, 25, 50, 75, 100]);
+  assert.equal(scoreAnswer(smiley, { questionId: 2, value: 4 }).value, 4);
 });
 
 test('answers that do not fit the question are refused', () => {
@@ -75,12 +92,16 @@ test('answers that do not fit the question are refused', () => {
   assert.equal(scoreAnswer(sleep, { questionId: 4, value: Number.NaN }), null);
   assert.equal(scoreAnswer(sleep, { questionId: 4 }), null);
   assert.equal(scoreAnswer(sleep, { questionId: 4, value: 8, optionIds: [11] }), null);
+  assert.equal(scoreAnswer(smiley, { questionId: 2, value: 0 }), null);
+  assert.equal(scoreAnswer(smiley, { questionId: 2, value: 6 }), null);
+  assert.equal(scoreAnswer(smiley, { questionId: 2, value: 2.5 }), null);
+  assert.equal(scoreAnswer(smiley, { questionId: 2, optionIds: [11] }), null);
 });
 
 test('pillar score is the average of its questions and day score the average of the pillars', () => {
   const result = calculateScores([yesNo, smiley, multiple, sleep], [
     { questionId: 1, optionIds: [11] },
-    { questionId: 2, optionIds: [22] },
+    { questionId: 2, value: 2 },
     { questionId: 3, optionIds: [31, 34] },
     { questionId: 4, value: 6.5 },
   ], thresholds);

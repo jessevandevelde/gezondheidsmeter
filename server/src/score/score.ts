@@ -2,6 +2,8 @@
 
 const minScore = 0;
 const maxScore = 100;
+const smileyMin = 1;
+const smileyMax = 5;
 
 export type QuestionType = 'ja_nee' | 'enkele_keuze' | 'meerkeuze' | 'getal' | 'smiley';
 export type ScoreLabel = 'onvoldoende' | 'voldoende' | 'goed';
@@ -94,6 +96,24 @@ export function numberScore(value: number, ranges: ScoreRange[]): number {
   return match ? clamp(match.score) : minScore;
 }
 
+// Smiley questions have no options in the database: 1 = 0, 2 = 25, 3 = 50, 4 = 75, 5 = 100.
+export function smileyScore(value: number): number {
+  return Math.round((value - smileyMin) / (smileyMax - smileyMin) * maxScore);
+}
+
+function validNumber(question: ScoreQuestion, value: number | undefined): value is number {
+  if (value === undefined || !Number.isFinite(value)) {
+    return false;
+  }
+
+  if (question.type === 'smiley') {
+    return Number.isInteger(value) && value >= smileyMin && value <= smileyMax;
+  }
+
+  return question.minValue !== null && question.maxValue !== null
+    && value >= question.minValue && value <= question.maxValue;
+}
+
 function chosenScores(question: ScoreQuestion, optionIds: number[]): number[] | null {
   if (new Set(optionIds).size !== optionIds.length) {
     return null;
@@ -108,16 +128,16 @@ function chosenScores(question: ScoreQuestion, optionIds: number[]): number[] | 
 export function scoreAnswer(question: ScoreQuestion, answer: GivenAnswer): ScoredAnswer | null {
   const optionIds = answer.optionIds ?? [];
 
-  if (question.type === 'getal') {
+  if (question.type === 'getal' || question.type === 'smiley') {
     const { value } = answer;
 
-    if (optionIds.length > 0 || value === undefined || !Number.isFinite(value)
-      || question.minValue === null || question.maxValue === null
-      || value < question.minValue || value > question.maxValue) {
+    if (optionIds.length > 0 || !validNumber(question, value)) {
       return null;
     }
 
-    return { questionId: question.id, optionIds, value, score: numberScore(value, question.ranges) };
+    const score = question.type === 'smiley' ? smileyScore(value) : numberScore(value, question.ranges);
+
+    return { questionId: question.id, optionIds, value, score };
   }
 
   const scores = chosenScores(question, optionIds);
