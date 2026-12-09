@@ -1,2 +1,83 @@
 @import url("./styles/reset.css");
 @import url("./styles/variables.css");
+
+.health-hero {
+  background: #0c0d15 url("./styles/health-wave.svg") no-repeat right center / 58% auto;
+  color: #fff;
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: 24px;
+}
+
+.health-hero h1 {
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  margin: 12px 0 20px;
+}
+
+.health-hero p {
+  color: #c1c3ce;
+  max-width: 32ch;
+}
+
+.page-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.045em;
+}
+
+.card {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--surface-color);
+  border-radius: 22px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: #0668cf;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.field-form {
+  display: grid;
+  gap: 12px;
+}
+
+.field-form input:not([type="checkbox"]) {
+  width: 100%;
+  border: 1px solid #d5d8de;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+}
+
+.muted {
+  color: #62636c;
+}
+
+@media (width <= 720px) {
+  .health-hero {
+    background-size: 100% auto;
+    background-position: center bottom;
+  }
+}
