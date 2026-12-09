@@ -1,10 +1,10 @@
 <section class="login">
-  <div class="intro">
+  <div class="health-hero intro">
     <p>Jouw gezondheidsdagboek</p>
 
     <h1>Hoe gaat het vandaag?</h1>
 
-    <p>Even stilstaan bij jezelf. Elke dag een beetje gezonder.</p>
+    <p>Zes korte vragen over je dag. Bekijk daarna wat er verandert.</p>
   </div>
 
   <gm-login-form
@@ -12,4 +12,14 @@
     [busy]="busy()"
     [error]="error()"
   />
+
+  @if (demoAvailable) {
+    <div class="card">
+      <strong>Probeer de app</strong>
+
+      <p class="muted">Lokaal demoaccount: demo&#64;example.com · DemoTest2026!</p>
+
+      <button class="action" type="button" (click)="demo()">Open demo</button>
+    </div>
+  }
 </section>
