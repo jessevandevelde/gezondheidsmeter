@@ -1,23 +1,76 @@
+<section class="health-hero">
+  <p>Jouw gezondheidsdagboek</p>
+
+  <h1>Hoe gaat<br />het vandaag?</h1>
+
+  <p>Zes korte vragen over je dag. Bekijk daarna wat er verandert.</p>
+
+  <a class="action" routerLink="/dagboek">Bekijk je dagboek</a>
+</section>
+
 <section class="today">
-  <p>Gezondheidsdagboek</p>
+  <div class="heading">
+    <h2>Vandaag</h2>
 
-  <h1>Vandaag</h1>
-
-  <p>Je dagelijkse check-in en gezondheidsoverzicht komen hier.</p>
-
-  <h2>Jouw thema’s</h2>
-
-  <div class="themes">
-    <article>Werk en studie</article>
-
-    <article>Sport en beweging</article>
-
-    <article>Voeding</article>
-
-    <article>Alcohol</article>
-
-    <article>Roken en drugs</article>
-
-    <article>Slaap</article>
+    <span class="muted">{{ date }}</span>
   </div>
+
+  @if (session.isDemo()) {
+    <p class="demo-label">Demomodus · Voorbeeldgegevens</p>
+  }
+
+  <div class="overview">
+    <article class="card week">
+      <div>
+        <p>Jouw week</p>
+
+        <h3>Beweging</h3>
+
+        @if (session.isDemo()) {
+          <strong class="score">78 <small>punten</small></strong>
+
+          <p class="muted">Vorige week 70 punten</p>
+
+          <p class="positive">+8 punten deze week</p>
+        }
+        @else {
+          <p class="muted">Je hebt nog geen weekresultaten.</p>
+        }
+      </div>
+
+      @if (session.isDemo()) {
+        <div aria-label="Voorbeeld weekgrafiek" class="chart" role="img">
+          @for (day of days; track $index) {
+            <div class="bar-item">
+              <div class="bar"></div>
+
+              <span>{{ day }}</span>
+            </div>
+          }
+        </div>
+      }
+    </article>
+
+    <article class="card check-in">
+      <p>Dagelijkse check-in</p>
+
+      <h3>Even bij jezelf inchecken.</h3>
+
+      <p class="muted">Werk, beweging, eten, alcohol, middelen en slaap.</p>
+
+      <p>De vragenlijst is in ontwikkeling.</p>
+
+      <a class="action" routerLink="/dagboek">Bekijk je dagboek</a>
+    </article>
+  </div>
+
+  <article class="card">
+    <h3>Jouw thema’s</h3>
+
+    <div class="themes">
+      @for (theme of themes; track theme) {
+        <div>{{ theme }}</div>
+      }
+    </div>
+  </article>
 </section>

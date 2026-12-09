@@ -1,32 +1,28 @@
 .login {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  min-height: 75vh;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  gap: 48px;
-  padding: clamp(24px, 7vw, 96px);
-  background: radial-gradient(ellipse at 18% 35%, #173e43, #0c1119 65%);
-  border-radius: 28px;
+  gap: 32px;
+  min-height: 72vh;
 }
 
 .intro {
-  color: #fff;
+  padding-bottom: 170px;
+  background-size: 100% auto;
+  background-position: center bottom;
 }
 
 .intro h1 {
-  font-size: clamp(40px, 7vw, 88px);
-  letter-spacing: -0.06em;
-  line-height: 1;
-  margin: 20px 0;
-}
-
-.intro p {
-  color: #c4d8db;
+  max-width: 10ch;
 }
 
 @media (width <= 720px) {
   .login {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 16px;
+  }
+
+  .intro {
+    padding-bottom: 110px;
   }
 }

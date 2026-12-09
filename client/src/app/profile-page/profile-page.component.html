@@ -1,0 +1,37 @@
+<section class="page-shell">
+  <h1 class="page-title">Jouw profiel</h1>
+
+  <article class="card">
+    @if (profile(); as user) {
+      <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+
+      <p>{{ user.email }}</p>
+    }
+    @else {
+      <p>Profiel wordt geladen.</p>
+    }
+
+    @if (session.isDemo()) {
+      <h3>Lichaamsgegevens</h3>
+
+      <p>Leeftijd 18 jaar · Lengte 178 cm · Gewicht 74 kg</p>
+
+      <p class="muted">Voorbeeldgegevens. Deze worden niet opgeslagen.</p>
+    }
+    @else {
+      <h3>Lichaamsgegevens</h3>
+
+      <p class="muted">Leeftijd, lengte en gewicht kunnen later worden toegevoegd.</p>
+    }
+
+    <h3>Privacy en sessie</h3>
+
+    <p>Je persoonlijke gegevens zijn alleen voor jou.</p>
+
+    <button class="action" type="button" (click)="logout()">Uitloggen</button>
+
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+    }
+  </article>
+</section>

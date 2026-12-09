@@ -4,6 +4,22 @@ export interface LoginCredentials {
 }
 
 export interface LoginResponse {
-  accessToken: string
+  accessToken: string | null
   mustChangePassword: boolean
+}
+
+export interface Registration extends LoginCredentials {
+  firstName: string
+  lastName: string
+  birthDate: string
+  invitationToken: string
+  privacyAccepted: boolean
+  privacyVersion: string
+}
+
+export interface UserProfile {
+  firstName: string
+  lastName: string
+  email: string
+  role: string
 }
