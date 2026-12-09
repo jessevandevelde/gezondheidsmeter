@@ -1,0 +1,52 @@
+<section class="page-shell">
+  <h1 class="page-title">Maak je account</h1>
+
+  <div class="card">
+    @if (validInvitation) {
+      <p>Welkom! Vul je gegevens in om te beginnen.</p>
+
+      <form class="field-form" (submit)="register($event, form)" #form>
+        <label for="first-name">Voornaam</label>
+
+        <input autocomplete="given-name" id="first-name" maxlength="50" name="firstName" required />
+
+        <label for="last-name">Achternaam</label>
+
+        <input autocomplete="family-name" id="last-name" maxlength="80" name="lastName" required />
+
+        <label for="email">E-mail</label>
+
+        <input autocomplete="email" id="email" name="email" required type="email" />
+
+        <label for="birth">Geboortedatum</label>
+
+        <input id="birth" name="birthDate" required type="date" />
+
+        <label for="password">Wachtwoord (minimaal 12 tekens)</label>
+
+        <input autocomplete="new-password" id="password" minlength="12" name="password" required type="password" />
+
+        <label>
+          <input name="privacy" required type="checkbox" />
+
+          Ik ga akkoord met de privacyverklaring.
+        </label>
+
+        <p class="muted">Je gegevens en persoonlijke antwoorden zijn privé.</p>
+
+        <button class="action" type="submit" [disabled]="busy()">Account maken</button>
+
+        @if (error()) {
+          <p role="alert">{{ error() }}</p>
+        }
+      </form>
+    }
+    @else {
+      <h2>Uitnodiging nodig</h2>
+
+      <p>Open de persoonlijke link uit de mail van je teambeheerder.</p>
+    }
+
+    <p><a routerLink="/inloggen">Terug naar inloggen</a></p>
+  </div>
+</section>
