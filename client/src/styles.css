@@ -249,3 +249,227 @@ a:focus-visible {
   font-size: 15px;
   letter-spacing: 0;
 }
+
+.diary-page {
+  max-width: 720px;
+}
+
+.diary-page > .page-title {
+  margin-bottom: 8px;
+}
+
+.diary-page > .muted {
+  margin: 0 0 24px;
+}
+
+.diary-calendar-header,
+.diary-calendar-footer,
+.diary-result,
+.diary-theme > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diary-calendar-header .section-label {
+  margin: 0 0 5px;
+}
+
+.diary-month,
+.diary-day-label {
+  text-transform: capitalize;
+}
+
+.diary-month-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.diary-arrow,
+.diary-today {
+  border: 0;
+  background: #e9f1fc;
+  color: #0668cf;
+  border-radius: 12px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.diary-arrow {
+  width: 40px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.diary-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 18px 0;
+}
+
+.diary-weekday {
+  text-align: center;
+  font-size: 12px;
+  color: #62636c;
+  font-weight: 600;
+  padding-bottom: 5px;
+}
+
+.diary-day {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 9px 2px 6px;
+  min-height: 42px;
+  border: 1px solid transparent;
+  background: #f5f5f7;
+  color: #303039;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.diary-day:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.diary-day.outside-month {
+  background: transparent;
+}
+
+.diary-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.diary-day.has-result {
+  background: #e5f4ee;
+  color: #215e4e;
+  font-weight: 650;
+}
+
+.diary-day.has-result .diary-dot,
+.diary-legend span {
+  background: #27866d;
+}
+
+.diary-day.selected {
+  color: #fff;
+  background: #0668cf;
+  font-weight: 650;
+}
+
+.diary-day.selected .diary-dot {
+  background: #fff;
+}
+
+.diary-calendar-footer {
+  border-top: 1px solid #e8e8ed;
+  padding-top: 14px;
+}
+
+.diary-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #62636c;
+}
+
+.diary-legend span {
+  display: inline-block;
+  flex: 0 0 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.diary-result {
+  align-items: flex-start;
+  background: #e7e7fa;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 18px 0 24px;
+  flex-wrap: wrap;
+}
+
+.diary-result p {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.diary-result strong {
+  display: block;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #242d74;
+}
+
+.diary-themes {
+  display: grid;
+  gap: 10px;
+}
+
+.diary-theme {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f5f5f7;
+}
+
+.diary-theme span,
+.diary-result div > span {
+  font-size: 13px;
+  color: #62636c;
+}
+
+.diary-theme progress {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  height: 8px;
+  accent-color: #27866d;
+}
+
+.diary-empty {
+  background: #f5f5f7;
+  border-radius: 16px;
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.diary-empty-icon {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e7e7fa;
+  color: #242d74;
+  font-size: 24px;
+}
+
+@media (width <= 400px) {
+  .diary-grid {
+    gap: 3px;
+  }
+
+  .diary-day {
+    min-height: 36px;
+    padding: 6px 0 4px;
+  }
+}
