@@ -1,42 +1,106 @@
-<section class="page-shell personal-page">
-  <h1 class="page-title">Historie</h1>
+<section class="page-shell personal-page diary-page">
+  <p class="section-label">JOUW GEZONDHEIDSDAGBOEK</p>
 
-  @if (session.isDemo()) {
-    <article class="card">
-      <p class="section-label">VOORBEELDGEGEVENS</p>
+  <h1 class="page-title">Dagboek</h1>
 
-      <h2 class="panel-title">December</h2>
+  <p class="muted">Bekijk je ingevulde dagen en ontdek wat er verandert.</p>
 
-      <p class="muted">Kies een dag om je resultaten te bekijken.</p>
+  <article class="card diary-calendar">
+    <div class="diary-calendar-header">
+      <div>
+        <p class="section-label">OVERZICHT</p>
 
-      <div class="calendar">
-        @for (day of days; track day.date) {
-          <button class="calendar-day" type="button" (click)="selected.set(day)" [attr.aria-pressed]="selected() === day" [class.selected]="selected() === day">
-            <strong>{{ day.date }}</strong>
+        <h2 class="panel-title diary-month">{{ monthLabel() }}</h2>
+      </div>
 
-            <span>{{ day.score }} punten</span>
-          </button>
+      <div class="diary-month-actions">
+        <button aria-label="Vorige maand" class="diary-arrow" type="button" (click)="changeMonth(-1)">‹</button>
+
+        <button aria-label="Volgende maand" class="diary-arrow" type="button" (click)="changeMonth(1)" [disabled]="nextDisabled()">›</button>
+      </div>
+    </div>
+
+    <div class="diary-grid">
+      @for (weekday of weekdays; track weekday) {
+        <span class="diary-weekday">{{ weekday }}</span>
+      }
+
+      @for (day of calendar(); track day.key) {
+        <button
+          class="diary-day"
+          type="button"
+          (click)="selectDay(day)"
+          [attr.aria-label]="day.label + (day.result ? ', resultaat beschikbaar' : '')"
+          [attr.aria-pressed]="selectedKey() === day.key"
+          [class.has-result]="day.result"
+          [class.outside-month]="!day.inMonth"
+          [class.selected]="selectedKey() === day.key"
+          [disabled]="!day.inMonth || day.future"
+        >
+          <span>{{ day.date.getDate() }}</span>
+
+          <span aria-hidden="true" class="diary-dot"></span>
+        </button>
+      }
+    </div>
+
+    <div class="diary-calendar-footer">
+      <span class="diary-legend"><span aria-hidden="true"></span>
+
+{{ monthCount() }} ingevulde dagen</span>
+
+      <button class="diary-today" type="button" (click)="goToday()">Vandaag</button>
+    </div>
+
+    @if (session.isDemo()) {
+      <p class="notice">Demomodus · De ingevulde dagen zijn voorbeeldgegevens.</p>
+    }
+  </article>
+
+  <article aria-live="polite" class="card diary-detail">
+    <p class="section-label">GESELECTEERDE DAG</p>
+
+    <h2 class="panel-title diary-day-label">{{ selectedLabel() }}</h2>
+
+    @if (result(); as entry) {
+      <div class="diary-result">
+        <div>
+          <p>Dagscore</p>
+
+          <strong>{{ entry.score }}</strong>
+
+          <span>van 100 punten</span>
+        </div>
+
+        <span class="status-pill">Voorbeeldresultaat</span>
+      </div>
+
+      <h3>Jouw thema’s</h3>
+
+      <div class="diary-themes">
+        @for (theme of [{ name: 'Beweging', score: entry.movement }, { name: 'Slaap', score: entry.sleep }]; track theme.name) {
+          <div class="diary-theme">
+            <div>
+              <strong>{{ theme.name }}</strong>
+
+              <span>{{ theme.score }} / 100</span>
+            </div>
+
+            <progress max="100" [attr.aria-label]="theme.name" [value]="theme.score"></progress>
+          </div>
         }
       </div>
-    </article>
-
-    @if (selected(); as day) {
-      <article aria-live="polite" class="card">
-        <p class="section-label">DAGRESULTATEN</p>
-
-        <h2>{{ day.date }}</h2>
-
-        <p class="history-score">{{ day.score }} punten</p>
-
-        <p>{{ day.detail }}</p>
-      </article>
     }
-  }
-  @else {
-    <article class="card">
-      <h2 class="panel-title">Nog geen ingevulde dagen</h2>
+    @else {
+      <div class="diary-empty">
+        <span aria-hidden="true" class="diary-empty-icon">▤</span>
 
-      <p class="muted">Je dagboek verschijnt hier zodra je een check-in hebt afgerond.</p>
-    </article>
-  }
+        <h3>Geen resultaat voor deze dag</h3>
+
+        <p class="muted">Zodra je resultaten beschikbaar zijn, kun je ze hier bekijken.</p>
+
+        <a class="action" routerLink="/vandaag">Naar Vandaag</a>
+      </div>
+    }
+  </article>
 </section>
