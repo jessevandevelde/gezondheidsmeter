@@ -54,7 +54,7 @@ export class TodayPageComponent {
     }
 
     if (completed) {
-      return completed.pillars.map(theme => ({ ...theme, color: 'sport' }));
+      return completed.pillars.map(theme => ({ ...theme, color: theme.label }));
     }
 
     return this.themes.map(theme => ({
