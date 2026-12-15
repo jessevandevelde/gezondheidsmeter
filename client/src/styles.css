@@ -271,8 +271,8 @@ a:focus-visible {
 }
 
 .dashboard-hero {
-  background: #e7e7fa;
-  color: #202035;
+  background: #e8f1ff;
+  color: #17243b;
 }
 
 .dashboard-hero h2 {
@@ -282,7 +282,7 @@ a:focus-visible {
 }
 
 .dashboard-hero .action {
-  background: #292a43;
+  background: #0668cf;
 }
 
 .dashboard-heading {
@@ -339,11 +339,28 @@ a:focus-visible {
   }
 
   .dashboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .dashboard-theme {
-    padding: 15px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .dashboard-theme progress,
+  .dashboard-theme .muted {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-score {
+    font-size: 23px;
+  }
+
+  .dashboard-theme .muted {
+    font-size: 12px;
   }
 }
 
@@ -357,3 +374,7 @@ a:focus-visible {
 .dashboard-theme.alcohol { --theme-color: #8a61b9; }
 .dashboard-theme.substances { --theme-color: #3876a9; }
 .dashboard-theme.sleep { --theme-color: #5256a1; }
+
+.dashboard-theme.goed { --theme-color: #227768; }
+.dashboard-theme.voldoende { --theme-color: #a45b19; }
+.dashboard-theme.onvoldoende { --theme-color: #b52e39; }
