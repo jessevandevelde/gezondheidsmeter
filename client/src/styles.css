@@ -164,7 +164,8 @@ a:focus-visible {
   background: #e7e7fa;
   color: #242d74;
   border-radius: 50%;
-  font-size: 35px;
+  font-size: 23px;
+  font-weight: 650;
 }
 
 .section-label {
@@ -249,3 +250,110 @@ a:focus-visible {
   font-size: 15px;
   letter-spacing: 0;
 }
+
+.settings-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.settings-link > span {
+  color: #0668cf;
+}
+
+.field-form [role="alert"] {
+  margin: 0;
+  color: #a32128;
+  font-size: 14px;
+}
+
+.account-dashboard {
+  max-width: 760px;
+}
+
+.dashboard-hero {
+  background: #e7e7fa;
+  color: #202035;
+}
+
+.dashboard-hero h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  margin: 8px 0 16px;
+  line-height: 1.15;
+}
+
+.dashboard-hero .action {
+  background: #292a43;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dashboard-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.dashboard-theme {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.dashboard-score {
+  color: var(--theme-color, #227768);
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.dashboard-theme progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--theme-color, #227768);
+}
+
+.dashboard-articles {
+  margin-top: 20px;
+}
+
+@media (width <= 600px) {
+  .dashboard-hero .action {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .dashboard-heading a {
+    font-size: 13px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-theme {
+    padding: 15px;
+  }
+}
+
+.account-dashboard [hidden] {
+  display: none;
+}
+
+.dashboard-theme.work { --theme-color: #6676c9; }
+.dashboard-theme.sport { --theme-color: #227768; }
+.dashboard-theme.food { --theme-color: #a45b19; }
+.dashboard-theme.alcohol { --theme-color: #8a61b9; }
+.dashboard-theme.substances { --theme-color: #3876a9; }
+.dashboard-theme.sleep { --theme-color: #5256a1; }

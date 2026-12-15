@@ -1,25 +1,28 @@
 <section class="page-shell personal-page">
-  <h1 class="page-title">Profiel</h1>
+  <h1 class="page-title">Mijn profiel</h1>
 
   <article class="card profile-summary">
-    <span aria-hidden="true" class="profile-avatar">♙</span>
+    @if (profile(); as user) {
+      <span aria-hidden="true" class="profile-avatar">{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</span>
 
-    <div>
-      <p class="section-label">PERSOONLIJK ACCOUNT</p>
+      <div>
+        <p class="section-label">PERSOONLIJK ACCOUNT</p>
 
-      @if (profile(); as user) {
         <h2>{{ user.firstName }} {{ user.lastName }}</h2>
 
         <p class="muted">{{ user.email }}</p>
-      }
-      @else {
-        <p>Profiel wordt geladen.</p>
-      }
-    </div>
+      </div>
+    }
+    @else if (loading()) {
+      <p role="status">Je profiel wordt geladen…</p>
+    }
+    @else {
+      <button class="action secondary-action" type="button" (click)="load()">Profiel opnieuw ophalen</button>
+    }
   </article>
 
   <article class="card">
-    <h2 class="panel-title">Lichaamsmaten</h2>
+    <h2 class="panel-title">Mijn gegevens</h2>
 
     <div class="detail-grid">
       @for (metric of [{ name: 'Leeftijd', value: '18 jaar' }, { name: 'Lengte', value: '178 cm' }, { name: 'Gewicht', value: '74 kg' }]; track metric.name) {
@@ -31,11 +34,23 @@
       }
     </div>
 
-    <p class="notice">{{ session.isDemo() ? 'Voorbeeldgegevens. Deze worden niet opgeslagen.' : 'Je kunt je lichaamsgegevens toevoegen zodra deze functie beschikbaar is.' }}</p>
+    <p class="muted">{{ session.isDemo() ? 'Voorbeeldgegevens. Deze worden niet opgeslagen.' : 'Deze gegevens kunnen nog niet worden opgehaald of aangepast.' }}</p>
   </article>
 
   <article class="card">
-    <h2 class="panel-title">Apparaten &amp; sessies</h2>
+    <h2 class="panel-title">Account en beveiliging</h2>
+
+    @if (!session.isDemo()) {
+      <a class="detail-row settings-link" routerLink="/wachtwoord">
+        <div>
+          <strong>Wachtwoord wijzigen</strong>
+
+          <p class="muted">Log daarna opnieuw in op je apparaten.</p>
+        </div>
+
+        <span aria-hidden="true">→</span>
+      </a>
+    }
 
     <div class="detail-row">
       <div>
@@ -47,15 +62,17 @@
       <span class="status-pill">Actief</span>
     </div>
 
-    <button class="action secondary-action" type="button" (click)="logout()">Uitloggen op dit apparaat</button>
+    <p class="muted">Andere apparaten zijn nog niet zichtbaar.</p>
+
+    <button class="action secondary-action" type="button" (click)="logout()" [disabled]="signingOut()">
+      {{ signingOut() ? 'Uitloggen…' : 'Uitloggen op dit apparaat' }}
+    </button>
   </article>
 
   <article class="card">
-    <h2 class="panel-title">Privacy (AVG)</h2>
+    <h2 class="panel-title">Privacy</h2>
 
-    <p class="muted">Je persoonlijke gegevens horen bij jouw account.</p>
-
-    <p class="muted">Privacy-instellingen en gegevensexport zijn nog in ontwikkeling.</p>
+    <p class="muted">Gegevens downloaden en verwijderen is nog niet beschikbaar.</p>
   </article>
 
   @if (error()) {

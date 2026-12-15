@@ -1,34 +1,42 @@
 <section class="page-shell personal-page">
   <p class="section-label">TEAMUITNODIGING</p>
 
-  <h1 class="page-title">Welkom bij jouw gezondheidsdagboek.</h1>
+  <h1 class="page-title">Begin met jouw gezondheidsdagboek.</h1>
 
   <div class="card">
     @if (validInvitation) {
       <h2 class="panel-title">Maak je account</h2>
 
-      <p class="muted">Vul je gegevens in om te beginnen.</p>
+      <p class="muted">Gebruik de link die je van je teambeheerder kreeg.</p>
 
       <form class="field-form" (submit)="register($event, form)" #form>
         <label for="first-name">Voornaam</label>
 
-        <input autocomplete="given-name" id="first-name" maxlength="50" name="firstName" required />
+        <input autocomplete="given-name" id="first-name" maxlength="50" name="firstName" pattern=".*\S.*" required />
 
         <label for="last-name">Achternaam</label>
 
-        <input autocomplete="family-name" id="last-name" maxlength="80" name="lastName" required />
+        <input autocomplete="family-name" id="last-name" maxlength="80" name="lastName" pattern=".*\S.*" required />
 
         <label for="email">E-mail</label>
 
-        <input autocomplete="email" id="email" name="email" required type="email" />
+        <input autocomplete="email" id="email" maxlength="255" name="email" required type="email" />
 
         <label for="birth">Geboortedatum</label>
 
-        <input id="birth" name="birthDate" required type="date" />
+        <input id="birth" name="birthDate" required type="date" [max]="today" />
 
         <label for="password">Wachtwoord (minimaal 12 tekens)</label>
 
-        <input autocomplete="new-password" id="password" minlength="12" name="password" required type="password" />
+        <input autocomplete="new-password" id="password" maxlength="72" minlength="12" name="password" required type="password" />
+
+        <label for="repeat-password">Herhaal wachtwoord</label>
+
+        <input autocomplete="new-password" id="repeat-password" maxlength="72" minlength="12" name="repeatPassword" required type="password" />
+
+        @if (fieldError()) {
+          <p role="alert">{{ fieldError() }}</p>
+        }
 
         <label>
           <input name="privacy" required type="checkbox" />
@@ -38,7 +46,7 @@
 
         <p class="muted">Je gegevens en persoonlijke antwoorden zijn privé.</p>
 
-        <button class="action" type="submit" [disabled]="busy()">Account maken</button>
+        <button class="action" type="submit" [disabled]="busy() || registered()">{{ busy() ? 'Account maken…' : 'Account maken' }}</button>
 
         @if (error()) {
           <p role="alert">{{ error() }}</p>
@@ -46,7 +54,7 @@
       </form>
     }
     @else {
-      <h2>Uitnodiging nodig</h2>
+      <h2>{{ token ? 'Deze link werkt niet meer' : 'Uitnodiging nodig' }}</h2>
 
       <p>Open de persoonlijke link uit de mail van je teambeheerder.</p>
     }
