@@ -6,6 +6,7 @@ export interface LoginCredentials {
 export interface LoginResponse {
   accessToken: string | null
   mustChangePassword: boolean
+  expiresIn?: number
 }
 
 export interface Registration extends LoginCredentials {

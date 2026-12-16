@@ -2,54 +2,90 @@
   <div class="intro">
     <div aria-hidden="true" class="health-mark">✚</div>
 
-    <p class="brand-label">GEZONDHEIDSMETER</p>
+    <h1>{{ changingPassword ? 'Kies een nieuw wachtwoord.' : 'Welkom terug.' }}</h1>
 
-    <h1>Een klein moment voor een gezondere dag.</h1>
-
-    <p class="muted">Krijg inzicht in je leefstijl tijdens je werk- en studiedag. Geen medische diagnose, wel praktische steun.</p>
+    <p class="muted">{{ changingPassword ? 'Na het wijzigen log je opnieuw in op je apparaten.' : 'Log in en neem even de tijd voor jezelf.' }}</p>
   </div>
 
-  <div aria-label="Toegang" class="login-tabs">
-    <span>Inloggen</span>
+  @if (!ready()) {
+    <p class="muted" role="status">Even geduld…</p>
+  }
+  @else if (changingPassword) {
+    <form class="card field-form" (submit)="changePassword($event, current.value, next.value, repeat.value)">
+      <h2 class="panel-title">Wachtwoord wijzigen</h2>
 
-    <a routerLink="/registreren">Teamuitnodiging</a>
-  </div>
+      <label for="current">Huidig wachtwoord</label>
 
-  <gm-login-form
-    (credentialsSubmitted)="login($event)"
-    [busy]="busy()"
-    [error]="error()"
-  />
+      <input autocomplete="current-password" id="current" required type="password" #current />
 
-  <div class="info-panel">
-    <span aria-hidden="true" class="info-icon">◷</span>
+      <label for="next">Nieuw wachtwoord</label>
 
-    <div>
-      <small>DAGELIJKSE CHECK-IN</small>
+      <input autocomplete="new-password" id="next" minlength="12" required type="password" #next />
 
-      <strong>3 minuten per dag</strong>
+      <label for="repeat">Herhaal nieuw wachtwoord</label>
 
-      <p class="muted">Sta even stil bij je dag.</p>
+      <input autocomplete="new-password" id="repeat" minlength="12" required type="password" #repeat />
+
+      <p class="muted">Minimaal 12 tekens. Je andere sessies worden uitgelogd.</p>
+
+      <button class="action" type="submit" [disabled]="busy()">{{ busy() ? 'Bezig…' : 'Wachtwoord opslaan' }}</button>
+
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
+      }
+
+      @if (!auth.mustChangePassword()) {
+        <a routerLink="/profiel">Terug naar profiel</a>
+      }
+    </form>
+  }
+  @else {
+    @if (notice()) {
+      <p class="notice" role="status">{{ notice() }}</p>
+    }
+
+    <div aria-label="Toegang" class="login-tabs">
+      <span>Inloggen</span>
+
+      <a routerLink="/registreren">Teamuitnodiging</a>
     </div>
-  </div>
 
-  <div class="privacy-panel card">
-    <span aria-hidden="true" class="info-icon">✓</span>
+    <gm-login-form
+      (credentialsSubmitted)="login($event)"
+      [busy]="busy()"
+      [error]="error()"
+    />
 
-    <div>
-      <strong>Privacygericht</strong>
+    <div class="info-panel">
+      <span aria-hidden="true" class="info-icon">◷</span>
 
-      <p class="muted">Je persoonlijke antwoorden horen bij jouw account. Deel je inloggegevens niet.</p>
+      <div>
+        <small>DAGELIJKSE CHECK-IN</small>
+
+        <strong>3 minuten per dag</strong>
+
+        <p class="muted">Sta even stil bij je dag.</p>
+      </div>
     </div>
-  </div>
 
-  @if (demoAvailable) {
-    <div class="card">
-      <strong>Probeer de app</strong>
+    <div class="privacy-panel card">
+      <span aria-hidden="true" class="info-icon">✓</span>
 
-      <p class="muted">Lokaal demoaccount: demo&#64;example.com · DemoTest2026!</p>
+      <div>
+        <strong>Privacygericht</strong>
 
-      <button class="action" type="button" (click)="demo()">Open demo</button>
+        <p class="muted">Je persoonlijke antwoorden horen bij jouw account. Deel je inloggegevens niet.</p>
+      </div>
     </div>
+
+    @if (demoAvailable) {
+      <div class="card">
+        <strong>Probeer de app</strong>
+
+        <p class="muted">Lokaal demoaccount: demo&#64;example.com · DemoTest2026!</p>
+
+        <button class="action" type="button" (click)="demo()">Open demo</button>
+      </div>
+    }
   }
 </section>

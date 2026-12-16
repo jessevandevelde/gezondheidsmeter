@@ -1,30 +1,30 @@
-<section class="health-hero" [class.signed-in-hero]="session.signedIn()">
-  <div class="hero-inner">
-    <p class="eyebrow">Jouw gezondheidsdagboek</p>
+@if (!session.signedIn()) {
+  <section class="health-hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Jouw gezondheidsdagboek</p>
 
-    <h1>Hoe gaat<br />het vandaag?</h1>
+      <h1>Hoe gaat<br />het vandaag?</h1>
 
-    <p>Zes korte vragen over je dag.<br />Bekijk daarna wat er verandert.</p>
+      <p>Zes korte vragen over je dag.<br />Bekijk daarna wat er verandert.</p>
 
-    <a class="action" routerLink="/check-in">Start je check-in</a>
-  </div>
-</section>
+      <a class="action" routerLink="/check-in">Start je check-in</a>
+    </div>
+  </section>
 
-<section class="today" [class.signed-in-today]="session.signedIn()">
-  <div class="heading">
-    <h2>Vandaag</h2>
+  <section class="today">
+    <div class="heading">
+      <h2>Vandaag</h2>
 
-    <span class="muted">{{ date }}</span>
-  </div>
+      <span class="muted">{{ date }}</span>
+    </div>
 
-  <div class="overview">
-    <article class="card week">
-      <div>
-        <p class="eyebrow">Jouw week</p>
+    <div class="overview">
+      <article class="card week">
+        <div>
+          <p class="eyebrow">Jouw week</p>
 
-        <h3>Beweging</h3>
+          <h3>Beweging</h3>
 
-        @if (session.isDemo() || !session.signedIn()) {
           <strong class="score">78 <small>punten</small></strong>
 
           <p class="muted">Vorige week 70 punten</p>
@@ -32,13 +32,8 @@
           <p class="positive">+8 punten deze week</p>
 
           <p class="period">Voorbeeldweek · 7 dagen</p>
-        }
-        @else {
-          <p class="muted">Je hebt nog geen weekresultaten.</p>
-        }
-      </div>
+        </div>
 
-      @if (session.isDemo() || !session.signedIn()) {
         <div aria-label="Voorbeeld weekgrafiek" class="chart" role="img">
           @for (day of days; track $index) {
             <div class="bar-item">
@@ -48,71 +43,110 @@
             </div>
           }
         </div>
+      </article>
+
+      <article class="card check-in">
+        <p class="eyebrow">Dagelijkse check-in</p>
+
+        <h3>Even bij jezelf<br />inchecken.</h3>
+
+        <p class="muted">Werk, beweging, eten, alcohol,<br />middelen en slaap.</p>
+
+        <a class="action" routerLink="/check-in">Begin met vraag 1</a>
+      </article>
+    </div>
+
+    <article class="card steps">
+      <h3>Van uitnodiging naar je eerste check-in</h3>
+
+      <ol>
+        <li><span>1</span> Open de mail</li>
+
+        <li><span>2</span> Maak je account</li>
+
+        <li><span>3</span> Vul je profiel in</li>
+
+        <li><span>4</span> Start je check-in</li>
+      </ol>
+    </article>
+  </section>
+
+}
+@else {
+  <section class="account-dashboard page-shell">
+    <p class="muted">{{ date }}</p>
+
+    <h1 class="page-title">Vandaag</h1>
+
+    <article class="card dashboard-hero">
+      <p class="section-label">{{ completed() ? 'CHECK-IN AFGEROND' : 'DAGELIJKSE CHECK-IN' }}</p>
+
+      <h2>{{ completed() ? 'Goed dat je er vandaag bent.' : 'Hoe gaat het met je?' }}</h2>
+
+      <p class="muted" role="status" [hidden]="!loading()">Je dashboard wordt geladen…</p>
+
+      <p class="muted" role="alert" [hidden]="!unavailable()">Je resultaten zijn niet beschikbaar. Probeer het opnieuw.</p>
+
+      <button class="action" type="button" (click)="load()" [hidden]="!unavailable()">Opnieuw proberen</button>
+
+      @if (completed(); as entry) {
+        <div class="detail-grid">
+          <div>
+            <span>Totaal vandaag</span>
+
+            <strong>{{ entry.total }}</strong>
+          </div>
+
+          <div>
+            <span>Huidige reeks</span>
+
+            <strong>{{ entry.streak }} d</strong>
+          </div>
+
+          <div>
+            <span>Langste reeks</span>
+
+            <strong>{{ entry.longestStreak }} d</strong>
+          </div>
+        </div>
+      }
+      @else {
+        <p [hidden]="loading() || unavailable()">Neem een moment om terug te kijken op je dag.</p>
+
+        <a class="action" routerLink="/check-in" [hidden]="loading() || unavailable()">Start je check-in</a>
       }
     </article>
 
-    <article class="card check-in">
-      <p class="eyebrow">Dagelijkse check-in</p>
+    <div class="dashboard-heading">
+      <h2>Jouw zes thema’s</h2>
 
-      <h3>Even bij jezelf<br />inchecken.</h3>
+      <a routerLink="/dagboek">Bekijk dagboek</a>
+    </div>
 
-      <p class="muted">Werk, beweging, eten, alcohol,<br />middelen en slaap.</p>
+    <p class="muted">{{ session.isDemo() ? 'Voorbeeldscores · afgelopen 7 dagen' : 'Je scores van vandaag' }}</p>
 
-      <a class="action" routerLink="/check-in">Begin met vraag 1</a>
-    </article>
-  </div>
+    <div class="dashboard-grid">
+      @for (theme of dashboardThemes(); track theme.name) {
+        <article [class]="`card dashboard-theme ${theme.color}`">
+          <strong>{{ theme.name }}</strong>
 
-  <article class="card steps">
-    <h3>Van uitnodiging naar je eerste check-in</h3>
+          <span class="dashboard-score" [hidden]="theme.score === null">{{ theme.score }} / 100</span>
 
-    <ol>
-      <li><span>1</span> Open de mail</li>
+          <progress max="100" [attr.aria-label]="theme.name" [hidden]="theme.score === null" [value]="theme.score ?? 0"></progress>
 
-      <li><span>2</span> Maak je account</li>
-
-      <li><span>3</span> Vul je profiel in</li>
-
-      <li><span>4</span> Start je check-in</li>
-    </ol>
-  </article>
-</section>
-
-<section class="mobile-dashboard" [class.mobile-active]="session.signedIn()">
-  <p class="muted">{{ date }}</p>
-
-  <h1>Vandaag</h1>
-
-  <article class="card mobile-check-in">
-    <p class="section-label">DAGELIJKSE CHECK-IN</p>
-
-    <h2>Hoe gaat het met je?</h2>
-
-    <p>Neem even de tijd voor jezelf en kijk terug op je dag.</p>
-
-    <a class="action" routerLink="/check-in">Start je dagelijkse check-in</a>
-  </article>
-
-  <div class="mobile-heading">
-    <h2>Jouw zes thema’s</h2>
-
-    <a routerLink="/dagboek">Bekijk historie</a>
-  </div>
-
-  <p class="muted">{{ session.isDemo() ? 'Voorbeeldresultaten' : 'Jouw resultaten' }}</p>
-
-  @for (theme of themes; track theme.name) {
-    <article class="card mobile-theme">
-      <div>
-        <strong>{{ theme.name }}</strong>
-
-        <p class="muted">{{ session.isDemo() ? 'Voorbeeldscore' : 'Nog geen gegevens' }}</p>
-      </div>
-
-      @if (session.isDemo()) {
-        <strong class="theme-score">{{ theme.score }}</strong>
-
-        <progress aria-label="Voorbeeldscore" class="theme-track" max="100" [value]="theme.score"></progress>
+          <span class="muted">{{ theme.label }}</span>
+        </article>
       }
+    </div>
+
+    <p class="muted" [hidden]="session.isDemo()">Je weekgemiddelden zijn nog niet beschikbaar.</p>
+
+    <article class="card dashboard-articles">
+      <h2 class="panel-title">Artikelen</h2>
+
+      <p class="muted">Ontdek informatie over de zes thema’s in de kennisbank.</p>
+
+      <a routerLink="/artikelen">Naar artikelen →</a>
     </article>
-  }
-</section>
+  </section>
+}
