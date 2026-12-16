@@ -4,7 +4,8 @@ import type { Observable } from 'rxjs';
 import { TeamInviteComponent } from './components/team-invite/team-invite.component';
 import { TeamLicensesComponent } from './components/team-licenses/team-licenses.component';
 import { TeamListComponent } from './components/team-list/team-list.component';
-import type { TeamInvitation, TeamMember, TeamOverview } from './team-page.interfaces';
+import { TeamStatsComponent } from './components/team-stats/team-stats.component';
+import type { TeamInvitation, TeamMember, TeamOverview, TeamStats } from './team-page.interfaces';
 import { TeamPageService } from './team-page.service';
 
 const forbidden = 403;
@@ -19,13 +20,15 @@ const messages = new Map([
 
 @Component({
   selector: 'gm-team-page',
-  imports: [TeamInviteComponent, TeamLicensesComponent, TeamListComponent],
+  imports: [TeamInviteComponent, TeamLicensesComponent, TeamListComponent, TeamStatsComponent],
   templateUrl: './team-page.component.html',
   styleUrl: './team-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamPageComponent {
   protected readonly overview = signal<TeamOverview | null>(null);
+  protected readonly stats = signal<TeamStats | null>(null);
+  protected readonly statsFailed = signal(false);
   protected readonly newLink = signal('');
   protected readonly label = signal('');
   protected readonly busy = signal(false);
@@ -84,6 +87,16 @@ export class TeamPageComponent {
     return `${location.origin}/registreren?token=${invitation.token}`;
   }
 
+  // The figures are about complete weeks, so they are read once. The rest of the page works without them.
+  protected loadStats(): void {
+    this.statsFailed.set(false);
+
+    this.team.stats().subscribe({
+      next: (stats) => { this.stats.set(stats); },
+      error: () => { this.statsFailed.set(true); },
+    });
+  }
+
   private load(): void {
     this.busy.set(true);
 
@@ -91,6 +104,10 @@ export class TeamPageComponent {
       next: (overview) => {
         this.overview.set(overview);
         this.busy.set(false);
+
+        if (this.stats() === null && !this.statsFailed()) {
+          this.loadStats();
+        }
       },
       error: (error: unknown) => {
         this.fail(error);

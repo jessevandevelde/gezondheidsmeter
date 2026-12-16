@@ -16,6 +16,17 @@
 
     <gm-team-licenses [licenses]="data.licenses" />
 
+    @if (stats(); as figures) {
+      <gm-team-stats [stats]="figures" />
+    }
+    @else if (statsFailed()) {
+      <div class="message error" role="alert">
+        <p>De cijfers van het team konden niet worden geladen.</p>
+
+        <button class="action" type="button" (click)="loadStats()">Cijfers opnieuw laden</button>
+      </div>
+    }
+
     <gm-team-invite
       [(label)]="label"
       (copied)="copy($event)"

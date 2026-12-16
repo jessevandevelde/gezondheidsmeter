@@ -1,0 +1,99 @@
+<section aria-labelledby="team-stats-title">
+  <h3 id="team-stats-title">Cijfers van het team</h3>
+
+  <p class="muted">Week van {{ week() }}, vergeleken met de week ervoor. Je ziet alleen gemiddelden van het hele team.</p>
+
+  @if (stats().figures; as figures) {
+    <dl>
+      <div>
+        <dt>Teamscore</dt>
+
+        <dd class="value">
+          <span>{{ figures.total.score }}</span>
+
+          <small>&nbsp;van 100</small>
+        </dd>
+
+        <dd>
+          <span
+            class="label"
+            [class.goed]="figures.total.label === 'goed'"
+            [class.voldoende]="figures.total.label === 'voldoende'"
+          >{{ figures.total.label }}</span>
+
+          {{ difference(figures.total.score, figures.total.previous) }}
+        </dd>
+      </div>
+
+      <div>
+        <dt>Deelname</dt>
+
+        <dd class="value">
+          <span>{{ figures.participation.participants }}</span>
+
+          <small>&nbsp;van {{ figures.participation.members }} leden</small>
+        </dd>
+
+        <dd>
+          @if (figures.participation.previous; as previous) {
+            Week ervoor: {{ previous.participants }} van {{ previous.members }} leden
+          }
+          @else {
+            Geen vergelijking
+          }
+        </dd>
+      </div>
+    </dl>
+
+    @if (figures.total.previous === null) {
+      <p class="muted">In de week ervoor deden minder dan {{ stats().minimum }} leden mee. Daarom is er geen vergelijking.</p>
+    }
+
+    <table>
+      <caption>Gemiddelde per pijler</caption>
+
+      <thead>
+        <tr>
+          <th scope="col">Pijler</th>
+
+          <th scope="col">Score</th>
+
+          <th scope="col">Verschil</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (pillar of figures.pillars; track pillar.id) {
+          <tr>
+            <th scope="row">{{ pillar.name }}</th>
+
+            @if (pillar.score === null) {
+              <td class="muted" colspan="2">Te weinig deelnemers</td>
+            }
+            @else {
+              <td>
+                <span class="score">{{ pillar.score }}&nbsp;</span>
+
+                <span
+                  class="label"
+                  [class.goed]="pillar.label === 'goed'"
+                  [class.voldoende]="pillar.label === 'voldoende'"
+                >{{ pillar.label }}</span>
+
+                <progress aria-hidden="true" max="100" [value]="pillar.score"></progress>
+              </td>
+
+              <td>{{ difference(pillar.score, pillar.previous) }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  @else {
+    <p class="empty">
+      In deze week deden minder dan {{ stats().minimum }} leden mee. Om de privacy van je teamleden te beschermen,
+      laten we dan geen cijfers zien.
+    </p>
+  }
+</section>

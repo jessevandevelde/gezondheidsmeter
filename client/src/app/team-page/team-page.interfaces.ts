@@ -28,3 +28,25 @@ export interface TeamOverview {
   invitations: TeamInvitation[]
   members: TeamMember[]
 }
+
+export interface TeamScore {
+  score: number
+  label: 'onvoldoende' | 'voldoende' | 'goed'
+  previous: number | null
+}
+
+export interface TeamParticipation {
+  participants: number
+  members: number
+}
+
+export interface TeamStats {
+  minimum: number
+  weekStart: string
+  weekEnd: string
+  figures: {
+    total: TeamScore
+    participation: TeamParticipation & { previous: TeamParticipation | null }
+    pillars: ({ id: number, name: string } & (TeamScore | { score: null }))[]
+  } | null
+}
