@@ -78,6 +78,20 @@ export class LoginPageService {
     );
   }
 
+  // Changes are sent once. An expired token is refreshed first, so a change is never repeated.
+  public post<T>(url: string, body: object): Observable<T> {
+    return this.restore().pipe(
+      switchMap(() => this.http.post<T>(url, body, { headers: this.headers() })),
+    );
+  }
+
+  public delete(url: string): Observable<void> {
+    return this.restore().pipe(
+      switchMap(() => this.http.delete<unknown>(url, { headers: this.headers() })),
+      map(() => undefined),
+    );
+  }
+
   public changePassword(currentPassword: string, newPassword: string): Observable<void> {
     return this.http.post<unknown>('/api/auth/password', { currentPassword, newPassword }, { headers: this.headers() }).pipe(
       tap(() => { this.clear(); }),

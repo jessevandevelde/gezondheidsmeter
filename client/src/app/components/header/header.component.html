@@ -18,6 +18,13 @@
         Artikelen
       </a>
 
+      @if (teamAdmin()) {
+        <a routerLink="/team" routerLinkActive="active">
+          <span aria-hidden="true" class="nav-icon">⚇</span>
+          Team
+        </a>
+      }
+
       @if (session.signedIn()) {
         <a routerLink="/profiel" routerLinkActive="active">
           <span aria-hidden="true" class="nav-icon">♙</span>
