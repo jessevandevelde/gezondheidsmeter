@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from 'express';
 import { requireAuth } from '../auth';
 import { isRecord, rpc } from '../supabase';
 import { teamInvitation, teamOverview } from './convert';
+import { teamStats } from './stats';
 import { invitationLabel, pathId } from './validation';
 
 const router = Router();
@@ -79,6 +80,15 @@ router.get('/', async (_req, res) => {
 
   if (!failed(res, data)) {
     res.json(teamOverview(data));
+  }
+});
+
+// TA-07: averages of the own team in the last complete week, compared with the week before.
+router.get('/stats', async (_req, res) => {
+  const data = await rpc('gm_team_stats', { admin: res.locals['admin'] });
+
+  if (!failed(res, data)) {
+    res.json(teamStats(data));
   }
 });
 

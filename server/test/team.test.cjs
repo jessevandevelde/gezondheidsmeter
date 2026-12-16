@@ -48,6 +48,16 @@ const overview = {
   members: [member],
 };
 
+const stats = {
+  minimum: 5,
+  weekStart: '2026-12-07',
+  weekEnd: '2026-12-13',
+  thresholds: { sufficientFrom: 55, goodFrom: 75 },
+  pillars: [{ id: 2, name: 'Slaap' }, { id: 1, name: 'Werk' }, { id: 3, name: 'Voeding' }],
+  current: { score: 75, participants: 6, members: 8, pillars: { 1: 54, 2: 55 } },
+  previous: { score: 70, participants: 5, members: 8, pillars: { 1: 60 } },
+};
+
 before(() => {
   process.env.SUPABASE_URL = 'https://test.supabase.co';
   process.env.SUPABASE_SECRET_KEY = 'sb_secret_mock';
@@ -64,6 +74,7 @@ beforeEach(() => {
   replies = {
     gm_session: { id: 7, role: 'team_admin', teamId: 1, mustChangePassword: false },
     gm_team_overview: overview,
+    gm_team_stats: stats,
     gm_team_invite: invitation,
     gm_team_invite_delete: { deleted: true },
     gm_team_member_revoke: { revoked: true },
@@ -78,6 +89,7 @@ test('only a logged in team admin reaches the team functions', async () => {
   for (const role of ['gebruiker', 'super_admin', undefined]) {
     replies.gm_session = { id: 7, role, mustChangePassword: false };
     assert.equal((await get()).status, 403);
+    assert.equal((await request('/stats', { headers: auth })).status, 403);
     assert.equal((await post('/invitations', { label: 'Sam' })).status, 403);
     assert.equal((await remove('/invitations/4')).status, 403);
     assert.equal((await post('/members/9/revoke')).status, 403);
@@ -130,6 +142,38 @@ test('deleting a link and revoking a member', async () => {
   replies.gm_team_member_revoke = { error: 'not_found' };
   assert.equal((await remove('/invitations/4')).status, 404);
   assert.equal((await post('/members/9/revoke')).status, 404);
+});
+
+test('team figures get labels from the thresholds in the database', async () => {
+  const response = await request('/stats', { headers: auth });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    minimum: 5,
+    weekStart: '2026-12-07',
+    weekEnd: '2026-12-13',
+    figures: {
+      total: { score: 75, label: 'goed', previous: 70 },
+      participation: { participants: 6, members: 8, previous: { participants: 5, members: 8 } },
+      pillars: [
+        { id: 2, name: 'Slaap', score: 55, label: 'voldoende', previous: null },
+        { id: 1, name: 'Werk', score: 54, label: 'onvoldoende', previous: 60 },
+        { id: 3, name: 'Voeding', score: null },
+      ],
+    },
+  });
+  assert.deepEqual(teamCalls(), [{ name: 'gm_team_stats', body: { p_admin: 7 } }]);
+  replies.gm_team_stats = { ...stats, thresholds: { sufficientFrom: 80, goodFrom: 90 } };
+  assert.equal((await (await request('/stats', { headers: auth })).json()).figures.total.label, 'onvoldoende');
+});
+
+test('a week with too few participants gives no figures', async () => {
+  const period = { minimum: 5, weekStart: '2026-12-07', weekEnd: '2026-12-13' };
+  replies.gm_team_stats = { ...stats, current: null };
+  assert.deepEqual(await (await request('/stats', { headers: auth })).json(), { ...period, figures: null });
+  replies.gm_team_stats = { ...stats, previous: null };
+  const { figures } = await (await request('/stats', { headers: auth })).json();
+  assert.equal(figures.total.previous, null);
+  assert.equal(figures.participation.previous, null);
 });
 
 test('cross-site requests are refused', async () => {

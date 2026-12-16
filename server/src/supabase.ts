@@ -7,7 +7,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 type RpcName = 'gm_login' | 'gm_register' | 'gm_session'
-  | 'gm_team_overview' | 'gm_team_invite' | 'gm_team_invite_delete' | 'gm_team_member_revoke';
+  | 'gm_team_overview' | 'gm_team_invite' | 'gm_team_invite_delete' | 'gm_team_member_revoke' | 'gm_team_stats';
 
 export async function rpc(
   name: RpcName,
