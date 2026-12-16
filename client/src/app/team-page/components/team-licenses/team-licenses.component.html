@@ -1,0 +1,9 @@
+<dl aria-label="Licenties">
+  @for (item of items(); track item.name) {
+    <div>
+      <dt>{{ item.name }}</dt>
+
+      <dd>{{ item.value }}</dd>
+    </div>
+  }
+</dl>

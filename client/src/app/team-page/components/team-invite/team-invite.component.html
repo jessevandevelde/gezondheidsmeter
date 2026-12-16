@@ -1,0 +1,36 @@
+<form (submit)="submit($event)">
+  <h3>Lid uitnodigen</h3>
+
+  <p class="muted">Een link reserveert één licentie en werkt één keer.</p>
+
+  <label for="invite-label">Voor wie is de link?</label>
+
+  <div class="row">
+    <input
+      autocomplete="off"
+      id="invite-label"
+      maxlength="100"
+      placeholder="Naam of e-mailadres"
+      required
+      (input)="label.set(field.value)"
+      [value]="label()"
+      #field
+    />
+
+    <button type="submit" [disabled]="busy() || available() < 1">Link maken</button>
+  </div>
+
+  @if (available() < 1) {
+    <p>Er is geen licentie vrij. Verwijder een ongebruikte link of trek de toegang van een lid in.</p>
+  }
+
+  @if (link()) {
+    <label for="invite-link">Nieuwe uitnodigingslink</label>
+
+    <div class="row">
+      <input id="invite-link" readonly (focus)="linkField.select()" [value]="link()" #linkField />
+
+      <button type="button" (click)="copied.emit(link())">Kopiëren</button>
+    </div>
+  }
+</form>

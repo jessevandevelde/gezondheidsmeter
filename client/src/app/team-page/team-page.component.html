@@ -1,0 +1,43 @@
+<section class="team">
+  <p class="eyebrow">Teambeheer</p>
+
+  <h1>Teambeheer &amp; Overzicht</h1>
+
+  <p class="muted">Beheer de licenties, uitnodigingen en leden van je eigen team.</p>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+
+  <p class="message" role="status" [class.filled]="notice()">{{ notice() }}</p>
+
+  @if (overview(); as data) {
+    <h2>{{ data.team }}</h2>
+
+    <gm-team-licenses [licenses]="data.licenses" />
+
+    <gm-team-invite
+      [(label)]="label"
+      (copied)="copy($event)"
+      (invited)="invite($event)"
+      [available]="data.licenses.available"
+      [busy]="busy()"
+      [link]="newLink()"
+    />
+
+    <gm-team-list
+      (copied)="copy(linkOf($event))"
+      (invitationDeleted)="deleteInvitation($event)"
+      (memberRevoked)="revokeMember($event)"
+      [busy]="busy()"
+      [invitations]="data.invitations"
+      [members]="data.members"
+    />
+  }
+  @else if (busy()) {
+    <p>Je team wordt geladen…</p>
+  }
+  @else {
+    <button class="action" type="button" (click)="retry()">Opnieuw proberen</button>
+  }
+</section>

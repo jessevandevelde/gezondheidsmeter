@@ -1,0 +1,83 @@
+<section aria-labelledby="team-list-title">
+  <h3 id="team-list-title">Leden en links ({{ active().length }} actief, {{ invitations().length }} gereserveerd)</h3>
+
+  <ul>
+    @for (invitation of invitations(); track invitation.id) {
+      <li class="reserved">
+        <div>
+          <strong>{{ invitation.label }}</strong>
+
+          <span class="pill waiting">Gereserveerd</span>
+
+          <p class="muted">Link gemaakt op {{ dateOf(invitation.createdAt) }}, nog niet gebruikt</p>
+        </div>
+
+        <div class="buttons">
+          <button
+            type="button"
+            (click)="copied.emit(invitation)"
+            [attr.aria-label]="`Link kopiëren voor ${invitation.label}`"
+          >Link kopiëren</button>
+
+          <button
+            class="danger"
+            type="button"
+            (click)="askDelete(invitation, dialog)"
+            [attr.aria-label]="`Link verwijderen voor ${invitation.label}`"
+            [disabled]="busy()"
+          >Link verwijderen</button>
+        </div>
+      </li>
+    }
+
+    @for (member of active(); track member.id) {
+      <li>
+        <div>
+          <strong>{{ member.firstName }} {{ member.lastName }}</strong>
+
+          <span class="pill">Actief lid</span>
+
+          <p class="muted">{{ member.email }}, lid sinds {{ dateOf(member.joinedAt) }}</p>
+        </div>
+
+        <div class="buttons">
+          <button
+            class="danger"
+            type="button"
+            (click)="askRevoke(member, dialog)"
+            [attr.aria-label]="`Toegang intrekken van ${member.firstName} ${member.lastName}`"
+            [disabled]="busy()"
+          >Toegang intrekken</button>
+        </div>
+      </li>
+    }
+
+    @for (member of revoked(); track member.id) {
+      <li>
+        <div>
+          <strong>{{ member.firstName }} {{ member.lastName }}</strong>
+
+          <span class="pill ended">Ingetrokken</span>
+
+          <p class="muted">{{ member.email }}, toegang ingetrokken op {{ dateOf(member.revokedAt) }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+
+  @if (members().length + invitations().length === 0) {
+    <p class="muted">Je team heeft nog geen leden. Maak hierboven de eerste uitnodigingslink.</p>
+  }
+
+  <dialog aria-labelledby="confirm-title" #dialog>
+    <h3 id="confirm-title">{{ confirmation()?.title }}</h3>
+
+    <p>{{ confirmation()?.text }}</p>
+
+    <div class="buttons">
+      <button type="button" (click)="dialog.close()">Annuleren</button>
+
+      <button class="danger" type="button" (click)="confirm(dialog)">{{ confirmation()?.action }}</button>
+    </div>
+  </dialog>
+</section>

@@ -1,0 +1,53 @@
+form {
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--surface-color);
+  border-radius: 12px;
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d5d8de;
+  border-radius: 10px;
+  font: inherit;
+}
+
+button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--team-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (width <= 600px) {
+  .row {
+    flex-direction: column;
+  }
+}

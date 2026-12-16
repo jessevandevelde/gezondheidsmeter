@@ -9,6 +9,7 @@ import { LoginPageComponent } from './login-page/login-page.component';
 import { LoginPageService } from './login-page/login-page.service';
 import { ProfilePageComponent } from './profile-page/profile-page.component';
 import { RegisterPageComponent } from './register-page/register-page.component';
+import { TeamPageComponent } from './team-page/team-page.component';
 import { TodayPageComponent } from './today-page/today-page.component';
 
 const requireSession = (_route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> => {
@@ -31,5 +32,6 @@ export const routes: Routes = [
   { path: 'artikelen', component: FeaturePageComponent },
   { path: 'dagboek', component: HistoryPageComponent, canActivate: [requireSession] },
   { path: 'profiel', component: ProfilePageComponent, canActivate: [requireSession] },
+  { path: 'team', component: TeamPageComponent, canActivate: [requireSession] },
   { path: '**', redirectTo: 'inloggen' },
 ];
