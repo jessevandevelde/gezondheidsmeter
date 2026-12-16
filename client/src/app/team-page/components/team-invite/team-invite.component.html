@@ -31,6 +31,10 @@
       <input id="invite-link" readonly (focus)="linkField.select()" [value]="link()" #linkField />
 
       <button type="button" (click)="copied.emit(link())">Kopiëren</button>
+
+      @if (mail()) {
+        <a class="mail" [href]="mail()">Mailen</a>
+      }
     </div>
   }
 </form>

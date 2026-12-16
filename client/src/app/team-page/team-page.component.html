@@ -34,6 +34,7 @@
       [available]="data.licenses.available"
       [busy]="busy()"
       [link]="newLink()"
+      [mail]="newMail()"
     />
 
     <gm-team-list
@@ -43,6 +44,7 @@
       [busy]="busy()"
       [invitations]="data.invitations"
       [members]="data.members"
+      [team]="data.team"
     />
   }
   @else if (busy()) {

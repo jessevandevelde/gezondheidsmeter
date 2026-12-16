@@ -1,10 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import type { Observable } from 'rxjs';
 import { TeamInviteComponent } from './components/team-invite/team-invite.component';
 import { TeamLicensesComponent } from './components/team-licenses/team-licenses.component';
 import { TeamListComponent } from './components/team-list/team-list.component';
 import { TeamStatsComponent } from './components/team-stats/team-stats.component';
+import { linkOf, mailOf } from './invitation-link';
 import type { TeamInvitation, TeamMember, TeamOverview, TeamStats } from './team-page.interfaces';
 import { TeamPageService } from './team-page.service';
 
@@ -34,6 +35,16 @@ export class TeamPageComponent {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
+
+  // The mail link belongs to the new link, as long as that invitation is still open.
+  protected readonly newMail = computed(() => {
+    const overview = this.overview();
+    const invitation = overview?.invitations.find(item => linkOf(item) === this.newLink());
+
+    return overview && invitation ? mailOf(invitation, overview.team) : '';
+  });
+
+  protected readonly linkOf = linkOf;
   private readonly team = inject(TeamPageService);
 
   public constructor() {
@@ -48,14 +59,14 @@ export class TeamPageComponent {
   protected invite(label: string): void {
     this.change(this.team.invite(label), (invitation) => {
       this.label.set('');
-      this.newLink.set(this.linkOf(invitation));
+      this.newLink.set(linkOf(invitation));
       this.notice.set(`De link voor ${invitation.label} is gemaakt.`);
     });
   }
 
   protected deleteInvitation(invitation: TeamInvitation): void {
     this.change(this.team.deleteInvitation(invitation.id), () => {
-      if (this.newLink() === this.linkOf(invitation)) {
+      if (this.newLink() === linkOf(invitation)) {
         this.newLink.set('');
       }
 
@@ -81,10 +92,6 @@ export class TeamPageComponent {
       this.newLink.set(link);
       this.error.set('Kopiëren is niet gelukt. Selecteer de link hieronder en kopieer hem zelf.');
     }
-  }
-
-  protected linkOf(invitation: TeamInvitation): string {
-    return `${location.origin}/registreren?token=${invitation.token}`;
   }
 
   // The figures are about complete weeks, so they are read once. The rest of the page works without them.

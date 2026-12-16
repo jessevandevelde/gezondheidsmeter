@@ -77,6 +77,17 @@ button {
   cursor: pointer;
 }
 
+.mail {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #e3e4fb;
+  color: #17171b;
+  font-size: 14px;
+  font-weight: 550;
+  text-align: center;
+  text-decoration: none;
+}
+
 button.danger {
   background: var(--team-danger-soft);
   color: var(--team-danger);
@@ -108,7 +119,11 @@ dialog .buttons {
     flex-direction: column;
   }
 
-  li .buttons > button {
+  li .buttons {
+    flex-wrap: wrap;
+  }
+
+  li .buttons > * {
     flex: 1;
   }
 }

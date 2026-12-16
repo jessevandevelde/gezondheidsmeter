@@ -19,6 +19,12 @@
             [attr.aria-label]="`Link kopiëren voor ${invitation.label}`"
           >Link kopiëren</button>
 
+          <a
+            class="mail"
+            [attr.aria-label]="`Link mailen voor ${invitation.label}`"
+            [href]="mailOf(invitation, team())"
+          >Mailen</a>
+
           <button
             class="danger"
             type="button"

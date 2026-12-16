@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { mailOf } from '../../invitation-link';
 import type { TeamInvitation, TeamMember } from '../../team-page.interfaces';
 
 interface Confirmation {
@@ -19,6 +20,7 @@ const dateFormat = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeZon
 export class TeamListComponent {
   public readonly invitations = input.required<TeamInvitation[]>();
   public readonly members = input.required<TeamMember[]>();
+  public readonly team = input.required<string>();
   public readonly busy = input.required<boolean>();
   public readonly copied = output<TeamInvitation>();
   public readonly invitationDeleted = output<TeamInvitation>();
@@ -26,6 +28,7 @@ export class TeamListComponent {
 
   protected readonly active = computed(() => this.members().filter(member => member.revokedAt === null));
   protected readonly revoked = computed(() => this.members().filter(member => member.revokedAt !== null));
+  protected readonly mailOf = mailOf;
   protected readonly confirmation = signal<Confirmation | null>(null);
 
   protected dateOf(value: string | null): string {
